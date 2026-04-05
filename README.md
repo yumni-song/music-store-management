@@ -1,91 +1,97 @@
-# 🎵 음반 구매 및 관리 프로그램 (ESQL Project)
+# Music Store Management System
 
-MySQL 기반으로 음반 주문/조회/배송/관리를 수행하는 프로그램입니다.  
-Python(HLL) 콘솔 프로그램과 PHP(Web) 페이지가 **동일 DB를 공유**하며, 양쪽에서 변경한 내용이 서로 즉시 반영됩니다.
+## 프로젝트 소개
+이 프로젝트는 음악 상점의 음반, 고객, 배송 및 판매 데이터를 효율적으로 관리하기 위해 설계된 시스템입니다. 하나의 MySQL 데이터베이스를 공유하는 두 가지 독립적인 애플리케이션으로 구성되어 있습니다. 하나는 Python으로 개발된 콘솔 기반 프로그램이며, 다른 하나는 PHP로 개발된 웹 기반 프로그램입니다. 이 시스템은 데이터베이스 연동 및 기본적인 CRUD(Create, Read, Update, Delete) 작업을 다중 언어 환경에서 구현하고, 데이터 일관성을 관리하는 경험을 제공합니다.
 
-## 프로젝트 목표
+*   **저장소 URL**: https://github.com/yumni-song/music-store-management
 
-- MySQL + Python(HLL) + PHP(Web)를 활용한 ESQL 프로젝트 구현
-- 주문/배송 데이터의 생성·조회·수정 기능 구현
-- 다중 테이블 조인 쿼리를 HLL/Web 양쪽에서 활용하여 Cross-Check 수행
+## 주요 기능
+이 프로젝트는 음악 상점 운영에 필요한 다음과 같은 주요 기능을 제공합니다.
 
-## Tech Stack
-
-- DB: MySQL
-- HLL: Python
-- Web: PHP
-
-### 테이블(4개)
-
-- **customer**(CusNum PK, CusName, CusID, CusPW)
-- **musicinfo**(MuNum PK, MuName, Artist, Price, MuCompany)
-- **shipping**(ShipNum PK, ShipCompany, Status)
-- **sales**(SaleNum PK, CusNum FK, MuNum FK, Date, ShipNum FK)
-
-## 기능 요약
-
-- 음반 목록 조회 (musicinfo)
-- 주문 생성/조회 (sales + 조인)
-- 배송 정보 수정 (shipping update)
-- Python 콘솔과 PHP 웹 화면에서 동일 데이터 Cross-Check
+*   **음악 정보 관리**: 음반에 대한 정보를 조회하고 관리합니다.
+*   **고객 관리**: 고객 정보를 조회하고 관리합니다.
+*   **주문 관리**: 고객의 주문 내역을 조회하고, 새로운 주문을 삽입하며, 기존 주문을 삭제합니다.
+*   **배송 관리**: 주문에 대한 배송 정보를 조회하고, 배송 상태를 업데이트합니다.
+*   **다중 인터페이스 지원**: Python 콘솔 애플리케이션과 PHP 웹 애플리케이션을 통해 동일한 데이터 관리 기능을 제공합니다.
+*   **다중 테이블 조인 조회**: 복잡한 비즈니스 요구사항을 위해 여러 테이블을 조인하여 상세 데이터를 조회합니다.
 
 ## 프로젝트 구조
+이 프로젝트의 구체적인 디렉토리 구조는 제공되지 않았습니다. 하지만 핵심 파일 경로를 통해 다음과 같은 상위 디렉토리를 추정할 수 있습니다:
+*   `sql/`: 데이터베이스 스키마 및 샘플 데이터 스크립트
+*   `python/`: Python 콘솔 애플리케이션 관련 파일
+*   `php/`: PHP 웹 애플리케이션 관련 파일
 
-- `sql/` : 스키마 및 초기 데이터
-- `python/` : 콘솔(HLL) 프로그램
-- `php/` : 웹(Web) 프로그램
-- `images/` : 결과 스크린샷
+## 핵심 파일 설명
+프로젝트의 핵심 기능을 이해하는 데 중요한 파일들은 다음과 같습니다.
+
+*   **`sql/schema.sql`**: 이 파일은 프로젝트의 데이터 모델을 정의하는 가장 근본적인 파일입니다. `customer`, `musicinfo`, `shipping`, `sales` 테이블의 구조가 여기 명시되어 있어, 프로젝트가 어떤 데이터를 어떤 형태로 관리하는지 알 수 있습니다.
+*   **`python/db_config.py`**: Python 애플리케이션에서 데이터베이스 연결 정보를 관리하고, 실제 연결 객체를 반환하는 `get_connection` 함수를 제공합니다. 데이터베이스 연결의 단일 진입점 역할을 합니다.
+*   **`python/music_queries.py`**: Python 콘솔 애플리케이션의 핵심 비즈니스 로직을 담고 있습니다. 고객, 음반, 배송, 주문 데이터를 조회하고, 주문을 삽입/삭제하며, 배송 상태를 업데이트하는 모든 SQL 쿼리 실행 함수들이 모듈화되어 있습니다.
+*   **`python/main.py`**: Python 콘솔 애플리케이션의 사용자 인터페이스를 담당합니다. 메뉴를 출력하고 사용자의 입력을 받아 `music_queries.py`의 적절한 함수를 호출함으로써, 사용자와 데이터베이스 작업 간의 중재자 역할을 합니다.
+*   **`php/db.php`**: PHP 웹 애플리케이션에서 데이터베이스 연결을 담당하는 파일입니다. Python의 `db_config.py`와 유사하게, 웹 환경에서 MySQL에 접근하기 위한 연결 로직을 제공합니다.
+*   **`php/orders.php`**: (추정) PHP 웹 애플리케이션에서 여러 테이블을 조인하여 상세 주문 내역을 웹 페이지 형태로 출력하는 데 사용되는 핵심 파일로 보입니다. README의 스크린샷과 연관성이 높습니다.
+*   **`php/order_insert.php`**: (추정) 웹 인터페이스를 통해 사용자가 입력한 주문 정보를 데이터베이스에 실제로 삽입하는 PHP 스크립트입니다. 웹 기반 주문 생성의 핵심 처리 로직을 담고 있습니다.
+
+## 기술 스택
+*   **Frontend**: HTML/CSS (PHP를 통한 서버 사이드 렌더링으로 동적인 웹 UI를 구성)
+*   **Backend**:
+    *   PHP (웹 서버 환경에서 동작하는 비즈니스 로직 구현, HTTP 요청 처리 및 데이터베이스 연동)
+    *   Python (콘솔 기반 스크립트 작성 및 복잡한 데이터 처리 로직 구현)
+*   **Database**: MySQL (관계형 데이터베이스 설계, SQL 쿼리 작성, 데이터 관리 및 영속성 구현)
+*   **DevOps**: Local Development Environment (XAMPP/WAMP/MAMP, Python Interpreter) (개발 환경 설정 및 로컬 애플리케이션 배포 및 실행)
+
+## 시스템 아키텍처
+이 프로젝트는 MySQL 데이터베이스를 공유하는 두 가지 독립적인 애플리케이션으로 구성됩니다. 하나는 Python으로 개발된 콘솔 기반 프로그램이고, 다른 하나는 PHP로 개발된 웹 기반 프로그램입니다. 두 애플리케이션 모두 동일한 음반 관리 및 주문 처리 비즈니스 로직을 수행하며, 데이터의 일관성을 상호 검증하는 목적으로 설계되었습니다. 웹 애플리케이션은 사용자의 요청에 따라 서버 사이드 렌더링 방식으로 HTML을 생성하여 응답하고, 콘솔 애플리케이션은 터미널을 통해 사용자 인터페이스를 직접 제공합니다.
+
+```mermaid
+graph TD
+    A[End User] --> B[Web Browser]
+    A --> D["Python Console Application"]
+    B -.-> C["PHP Web Application"]
+    C --> E["MySQL Database"]
+    D --> E["MySQL Database"]
+
+    style A fill:#f8f9fa,stroke:#343a40,stroke-width:2px
+    style B fill:#e0f7fa,stroke:#00bcd4,stroke-width:2px
+    style C fill:#fff3cd,stroke:#ffc107,stroke-width:2px
+    style D fill:#d4edda,stroke:#28a745,stroke-width:2px
+    style E fill:#cfe2f3,stroke:#1e88e5,stroke-width:2px
+```
 
 ## 실행 방법
+이 프로젝트를 실행하기 위한 구체적인 방법은 제공되지 않았습니다.
+**추가 작성 필요**: 프로젝트 실행을 위한 상세한 환경 설정 및 스크립트 실행 지침이 필요합니다.
 
-### 1) DB 생성
+(추정) 일반적인 실행 과정은 다음과 같을 수 있습니다.
+1.  **데이터베이스 설정**: `sql/schema.sql` 파일을 사용하여 MySQL 데이터베이스를 생성하고 테이블을 구성합니다. 필요시 `sql/sample_data.sql` (또는 `seed.sql`로 언급된 파일)을 사용하여 샘플 데이터를 삽입합니다.
+2.  **PHP 웹 애플리케이션 설정**: XAMPP, WAMP, 또는 MAMP와 같은 로컬 웹 서버 환경을 구축하고, PHP 프로젝트 파일을 웹 서버의 문서 루트 디렉토리(예: `htdocs`)에 배치합니다. 웹 브라우저를 통해 접근합니다.
+3.  **Python 콘솔 애플리케이션 설정**: Python 인터프리터가 설치된 환경에서 `python` 디렉토리로 이동하여 `main.py` 스크립트를 실행합니다. 데이터베이스 연결 정보는 `python/db_config.py`에서 설정합니다.
 
-1. MySQL에서 데이터베이스 생성
-2. 스키마 적용
+## 기술 선택 이유
+*   **HTML/CSS**: 웹의 기본적인 구성 요소로, 서버 사이드 렌더링 방식의 웹 UI를 구성하며 웹 페이지의 기본적인 동작 원리를 이해하는 데 효과적입니다.
+*   **PHP**: 웹 서버 환경에서 빠르게 동작하는 서버 사이드 스크립트 언어로, HTTP 요청 처리 및 데이터베이스 연동을 통해 웹 애플리케이션의 비즈니스 로직을 구현하는 데 적합합니다.
+*   **Python**: 다양한 라이브러리와 간결한 문법을 가진 범용 프로그래밍 언어로, 콘솔 기반의 강력한 스크립트 작성 능력과 복잡한 데이터 처리 로직 구현 경험을 보여주기에 좋습니다.
+*   **MySQL**: 널리 사용되는 관계형 데이터베이스 관리 시스템으로, 안정적인 데이터 저장 및 관리, SQL 쿼리 작성 능력, 그리고 데이터 영속성을 구현하는 핵심 역량을 입증하는 데 용이합니다.
+*   **Local Development Environment (XAMPP/WAMP/MAMP, Python Interpreter)**: 개발 환경 설정 및 로컬에서 애플리케이션을 배포하고 실행하는 기본 과정을 이해하고 있음을 보여주며, 실제 서비스 배포의 기초를 다지는 경험을 제공합니다.
 
-```sql
--- 예시
-CREATE DATABASE musicdb;
-USE musicdb;
-SOURCE sql/schema.sql;
--- (선택) SOURCE sql/seed.sql;
-```
+## 개선 방향
+이 프로젝트는 데이터베이스 연동 및 다중 인터페이스 구현에 대한 기본적인 이해를 잘 보여주지만, 면접 및 포트폴리오를 위해 다음과 같은 개선을 고려할 수 있습니다.
 
-### 2) Python(HLL) 실행
+1.  **상세 구현 및 확장**:
+    *   **PHP 파일들의 상세 구현**: 현재 (추정)으로 표시된 PHP 파일들(`php/customer_list.php`, `php/order_delete.php`, `php/shipping_update_form.php` 등)의 구체적인 기능을 명확히 하고, 코드와 UI를 보강하여 모든 기능이 완벽하게 동작함을 보여줄 수 있습니다.
+    *   **SQL 스크립트의 구체적인 내용**: `sql/sample_data.sql`의 정확한 내용을 포함하여, 프로젝트 실행 후 어떤 데이터로 테스트할 수 있는지 명확히 합니다.
 
-1. python/db_config.py에 MySQL 접속 정보 설정
-2. 실행
+2.  **견고성 및 안정성 강화**:
+    *   **오류 처리 및 유효성 검사**: 현재 Python `main.py`의 기본적인 정수 입력 오류 처리 외에, 모든 사용자 입력에 대한 철저한 유효성 검사와 데이터베이스 작업 중 발생할 수 있는 예외 상황에 대한 견고한 오류 처리 로직을 추가해야 합니다. 특히 PHP 웹 애플리케이션에서 사용자 입력에 대한 서버 측 유효성 검사가 중요합니다.
+    *   **데이터베이스 트랜잭션 관리**: DML(INSERT, UPDATE, DELETE) 작업 시 명시적으로 트랜잭션(`BEGIN`, `COMMIT`, `ROLLBACK`)을 관리하여 데이터 무결성과 일관성을 보장하는 코드를 추가합니다. 이는 중요한 비즈니스 로직에서 더욱 필수적입니다.
+    *   **보안 강화**: SQL Injection 방지를 위한 Prepared Statement 사용, XSS 방지 등 웹 애플리케이션 보안 취약점 개선.
 
-```bash
-cd python
-python main.py
-```
+3.  **사용자 경험 및 유지보수성 향상**:
+    *   **UI/UX 개선**: PHP 웹 애플리케이션의 UI/UX를 현대적인 웹 프레임워크(예: Bootstrap)를 활용하여 개선하고, 더욱 직관적인 사용자 경험을 제공합니다.
+    *   **코드 리팩토링 및 모듈화**: 중복 코드 제거, 함수 및 클래스 분리 등을 통해 코드의 가독성과 유지보수성을 높입니다.
+    *   **환경 설정 및 배포 자동화**: Docker와 같은 컨테이너 기술을 도입하여 개발 환경 설정 및 배포 과정을 자동화하고, 재현성을 높일 수 있습니다.
 
-### 3) PHP(Web) 실행
-
-1. php/db.php에 MySQL 접속 정보 설정
-2. 로컬 서버에서 실행 (XAMPP/WAMP/MAMP 등)
-3. index.php 접속
-
-## 모듈화 전략
-
-### Python(HLL)
-
-- db_config.py : DB 접속 공통 모듈(get_connection)
-- music_queries.py : SQL 실행 함수 모음
-- main.py : 메뉴 출력 및 기능 호출(진입점)
-
-### PHP(Web)
-
-- db.php : DB 접속 공통 include
-- index.php : 메인 메뉴
-- music_list.php : 음반 목록 출력
-- orders.php : 4테이블 조인 주문 목록 출력
-- order_form.php / order_insert.php : 주문 입력/처리 분리
-- shipping_update.php : 배송 정보 수정(update)
-
-## 실행 화면 예시
-
-4개 테이블 조인한 주문 내역 실행 결과
-![주문내역(HLL)](images/주문내역(HLL).png)
-![주문내역(Web)](images/주문내역(Web).png)
+4.  **고급 기능 추가**:
+    *   **인증/인가 기능**: 사용자 로그인, 회원가입, 역할 기반 접근 제어 등의 기능을 추가하여 실제 서비스에 가까운 형태로 만듭니다.
+    *   **API 기반 아키텍처**: RESTful API를 구축하여 Frontend와 Backend를 분리하고, 추후 모바일 앱 등 다양한 클라이언트에서 접근 가능하도록 확장성을 확보할 수 있습니다.
+    *   **더 복잡한 비즈니스 로직**: 통계 보고서 생성, 재고 관리 시스템 연동 등 음악 상점 운영에 필요한 더 복잡한 비즈니스 로직을 구현합니다.
